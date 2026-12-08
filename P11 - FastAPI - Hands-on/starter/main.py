@@ -50,7 +50,7 @@ def detail_matkul(kode: str):
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}"}
 
-# Bagian 3 Nomor 2: POST /matkul 
+# Bagian 3 Nomor 2 : POST /matkul 
 @app.post("/matkul", response_model=MatkulOut, status_code=201)
 def tambah_matkul(m: MatkulIn):
     if any(item["kode"] == m.kode for item in DATA):
@@ -58,3 +58,13 @@ def tambah_matkul(m: MatkulIn):
     baru = {"id": len(DATA) + 1, **m.model_dump()}
     DATA.append(baru)
     return baru
+
+# Bagian 3 Nomor 4 : PUT /matkul/{kode} 
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, m: MatkulIn):
+    for i, item in enumerate(DATA):
+        if item["kode"] == kode:
+            diperbarui = {"id": item.get("id", i + 1), **m.model_dump()}
+            DATA[i] = diperbarui
+            return diperbarui
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
