@@ -2,17 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-// Saat uji Pertemuan 11 Bagian 4, ubah ke "http://localhost:8000/matkul"
-const URL_MATKUL = "/matkul.json";
+const URL_MATKUL = "http://localhost:8000/matkul";
 
 export default function HalamanKrs() {
   const [daftarMatkul, setDaftarMatkul] = useState([]);
   const [kode, setKode] = useState("");
   const [nama, setNama] = useState("");
   const [sks, setSks] = useState("");
-  const [galat, setGalat] = useState({});
   const [pesan, setPesan] = useState("");
 
+  // Ambil daftar mata kuliah dari FastAPI
   useEffect(() => {
     fetch(URL_MATKUL)
       .then((res) => res.json())
@@ -20,43 +19,29 @@ export default function HalamanKrs() {
       .catch(() => {});
   }, []);
 
-  function validasiLokal() {
-    const err = {};
-    if (!/^IF\d{2}-\d{5}$/.test(kode.trim())) {
-      err.kode = "Kode harus berpola IF00-00000.";
-    }
-    if (nama.trim().length < 3) {
-      err.nama = "Nama mata kuliah minimal 3 karakter.";
-    }
-    const nilaiSks = Number(sks);
-    if (!sks || Number.isNaN(nilaiSks) || nilaiSks < 1 || nilaiSks > 6) {
-      err.sks = "SKS harus berupa angka 1 sampai 6.";
-    }
-    return err;
-  }
-
-  function handleSubmit(e) {
+  // Kirim data formulir ke endpoint POST /matkul
+  async function handleSubmit(e) {
     e.preventDefault();
     setPesan("");
 
-    const hasilCek = validasiLokal();
-    if (Object.keys(hasilCek).length > 0) {
-      setGalat(hasilCek);
-      return;
+    const res = await fetch(URL_MATKUL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        kode: kode.trim(),
+        nama: nama.trim(),
+        sks: Number(sks),
+      }),
+    });
+
+    if (res.ok) {
+      const dataBaru = await res.json();
+      setDaftarMatkul([...daftarMatkul, dataBaru]);
+      setKode("");
+      setNama("");
+      setSks("");
+      setPesan("Mata kuliah tersimpan.");
     }
-
-    setGalat({});
-    const matkulBaru = {
-      kode: kode.trim(),
-      nama: nama.trim(),
-      sks: Number(sks),
-    };
-
-    setDaftarMatkul([...daftarMatkul, matkulBaru]);
-    setKode("");
-    setNama("");
-    setSks("");
-    setPesan("Mata kuliah tersimpan.");
   }
 
   return (
@@ -74,7 +59,6 @@ export default function HalamanKrs() {
             placeholder="IF25-22014"
             style={{ display: "block", width: "100%", padding: "6px" }}
           />
-          {galat.kode && <small role="alert">{galat.kode}</small>}
         </div>
 
         <div style={{ marginBottom: "12px" }}>
@@ -87,7 +71,6 @@ export default function HalamanKrs() {
             placeholder="Pengembangan Aplikasi Web"
             style={{ display: "block", width: "100%", padding: "6px" }}
           />
-          {galat.nama && <small role="alert">{galat.nama}</small>}
         </div>
 
         <div style={{ marginBottom: "12px" }}>
@@ -100,13 +83,9 @@ export default function HalamanKrs() {
             placeholder="3"
             style={{ display: "block", width: "100%", padding: "6px" }}
           />
-          {galat.sks && <small role="alert">{galat.sks}</small>}
         </div>
 
-        <button
-          type="submit"
-          style={{ backgroundColor: "var(--utama)", color: "white" }}
-        >
+        <button type="submit" style={{ backgroundColor: "var(--utama)", color: "white" }}>
           Tambah Mata Kuliah
         </button>
 

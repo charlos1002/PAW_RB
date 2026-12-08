@@ -4,19 +4,19 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
-const URL_MATKUL = "/matkul.json";
+const URL_MATKUL = "http://localhost:8000/matkul";
 
 export default function DetailMatkul() {
   const { kode } = useParams();
   const [matkul, setMatkul] = useState(null);
   const [memuat, setMemuat] = useState(true);
 
+  // Ambil detail mata kuliah berdasarkan kode dari FastAPI
   useEffect(() => {
-    fetch(URL_MATKUL)
-      .then((res) => res.json())
+    fetch(`${URL_MATKUL}/${kode}`)
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        const hasil = data.find((item) => item.kode === kode);
-        setMatkul(hasil || null);
+        setMatkul(data);
         setMemuat(false);
       })
       .catch(() => setMemuat(false));
