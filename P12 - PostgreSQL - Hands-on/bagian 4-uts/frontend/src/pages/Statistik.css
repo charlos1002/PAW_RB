@@ -1,0 +1,48 @@
+.tabel-gulir {
+  overflow-x: auto;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.tabel-data {
+  width: 100%;
+  max-width: 480px;
+  border-collapse: collapse;
+  flex : 1;
+  border: 1px solid #0a0a0a;
+}
+
+.tabel-data th,
+.tabel-data td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #0a0a0a;
+  text-align: left;
+}
+
+.tabel-data thead th {
+  background: #f1f1f1;
+}
+
+.tabel-data tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.tabel-data td:last-child,
+.tabel-data th:last-child {
+  text-align: right;
+}
+
+.tabel-data tfoot th,
+.tabel-data tfoot td {
+  border-top: 1px solid #0d0e0e;
+  font-weight: 600;
+  background: #fafafa;
+}
+
+@media (max-width: 480px) {
+  .tabel-data th,
+  .tabel-data td {
+    padding: 0.4rem 0.5rem;
+  }
+}
