@@ -18,6 +18,15 @@ DATA: list[dict] = [
     {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
 
+# Bagian 3 Nomor 1: Model Pydantic
+class MatkulIn(BaseModel):
+    kode: str = Field(pattern=r"^IF\d{2}-\d{5}$")
+    nama: str = Field(min_length=3)
+    sks: int = Field(ge=1, le=6)
+
+class MatkulOut(MatkulIn):
+    id: int
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
@@ -40,4 +49,3 @@ def detail_matkul(kode: str):
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"Halo, {nama}"}
-
