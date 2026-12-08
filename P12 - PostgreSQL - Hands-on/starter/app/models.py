@@ -2,7 +2,8 @@ from sqlalchemy import CheckConstraint, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 
-# Model ORM yang memetakan tabel matkul di PostgreSQL
+
+# Model ORM untuk tabel matkul beserta kolom deskripsi
 class Matkul(Base):
     __tablename__ = "matkul"
     __table_args__ = (
@@ -13,3 +14,4 @@ class Matkul(Base):
     kode: Mapped[str] = mapped_column(String(12), unique=True, nullable=False)
     nama: Mapped[str] = mapped_column(Text, nullable=False)
     sks: Mapped[int] = mapped_column(Integer, nullable=False)
+    deskripsi: Mapped[str | None] = mapped_column(Text, nullable=True)
