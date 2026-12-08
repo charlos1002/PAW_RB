@@ -21,3 +21,9 @@ DATA: list[dict] = [
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
+
+# TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A = 8)
+@app.get("/matkul")
+def daftar_matkul(sks: int | None = None, batas: int = 8):
+    hasil = [m for m in DATA if sks is None or m["sks"] == sks]
+    return hasil[:batas]
